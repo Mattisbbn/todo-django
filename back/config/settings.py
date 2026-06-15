@@ -26,7 +26,10 @@ SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'django-insecure-o@rb6k86g&1g488%jnt
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DJANGO_DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = os.environ.get(
+    "DJANGO_ALLOWED_HOSTS", 
+    "localhost,127.0.0.1,back"
+).split(",")
 
 CORS_ALLOW_ALL_ORIGINS = True
 

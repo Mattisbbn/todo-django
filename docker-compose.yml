@@ -33,6 +33,7 @@ services:
       DB_PORT: 5432
       DJANGO_DEBUG: "True"
       DJANGO_SECRET_KEY: Xz4VERb4lRr2KWXbSPC7Ob7VcgMOV1Llc0A0CYjgJoROfEk6PU
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS}
     depends_on:
       db:
         condition: service_healthy
