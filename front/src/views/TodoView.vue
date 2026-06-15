@@ -73,7 +73,7 @@ const toggleTask = async (task: Task) => {
   error.value = null
   const targetCompleted = !task.is_completed
   try {
-    const response = await fetch(`http://localhost:8000/api/tasks/${task.id}/`, {
+    const response = await fetch(`${API_URL}/tasks/${task.id}/`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -94,7 +94,7 @@ const toggleTask = async (task: Task) => {
 const deleteTask = async (id: number) => {
   error.value = null
   try {
-    const response = await fetch(`http://localhost:8000/api/tasks/${id}/`, {
+    const response = await fetch(`${API_URL}/tasks/${id}/`, {
       method: 'DELETE',
     })
     if (!response.ok) throw new Error('Erreur lors de la suppression de la tâche')
@@ -118,7 +118,7 @@ const saveEdit = async (task: Task) => {
   if (!editTitle.value.trim()) return
   error.value = null
   try {
-    const response = await fetch(`http://localhost:8000/api/tasks/${task.id}/`, {
+    const response = await fetch(`${API_URL}/tasks/${task.id}/`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
