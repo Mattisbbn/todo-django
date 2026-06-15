@@ -14,6 +14,7 @@ const newDescription = ref('')
 const loading = ref(false)
 const error = ref<string | null>(null)
 const currentFilter = ref<'all' | 'active' | 'completed'>('all')
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api'
 
 const filteredTasks = computed(() => {
   if (currentFilter.value === 'active') {
@@ -29,7 +30,7 @@ const fetchTasks = async () => {
   loading.value = true
   error.value = null
   try {
-    const response = await fetch('http://localhost:8000/api/tasks/')
+    const response = await fetch(`${API_URL}/tasks/`)
     if (!response.ok) throw new Error('Erreur lors du chargement des tâches')
     tasks.value = await response.json()
   } catch (err: any) {
@@ -43,7 +44,7 @@ const addTask = async () => {
   if (!newTitle.value.trim()) return
   error.value = null
   try {
-    const response = await fetch('http://localhost:8000/api/tasks/', {
+    const response = await fetch(`${API_URL}/tasks/`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
