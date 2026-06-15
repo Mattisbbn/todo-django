@@ -24,7 +24,7 @@ services:
     container_name: todo_back
     restart: unless-stopped
     ports:
-      - "8000:8000"
+      - "8888:8000"
     environment:
       DB_HOST: db
       DB_NAME: todo_local
